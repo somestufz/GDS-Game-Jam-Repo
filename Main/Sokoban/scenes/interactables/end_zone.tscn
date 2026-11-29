@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://dsjphmga78ryh"]
 
 [ext_resource type="PackedScene" uid="uid://dyt4xo1kinyxp" path="res://scenes/interactables/interactables.tscn" id="1_2vqnb"]
-[ext_resource type="Texture2D" uid="uid://dwww12kec6rog" path="res://assets/bin/endZone.png" id="2_a071p"]
 [ext_resource type="Script" uid="uid://bave8g6p4q7ul" path="res://scenes/interactables/end_zone.gd" id="2_ov2h7"]
+[ext_resource type="Texture2D" uid="uid://ni66fbwhdjca" path="res://assets/bin/newMoji/yellow_flag.png" id="3_wgiq3"]
 [ext_resource type="AudioStream" uid="uid://bqmv7g6w2qssb" path="res://assets/audio/sfx/items1/endzone_1.mp3" id="4_wgiq3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ov2h7"]
@@ -15,7 +15,9 @@ script = ExtResource("2_ov2h7")
 shape = SubResource("RectangleShape2D_ov2h7")
 
 [node name="Sprite2D" parent="SpriteHolder" parent_id_path=PackedInt32Array(366589474) index="0" unique_id=1448782445]
-texture = ExtResource("2_a071p")
+rotation = -0.34746447
+scale = Vector2(0.16, 0.16)
+texture = ExtResource("3_wgiq3")
 
 [node name="AudioPlayer" parent="." index="2" unique_id=1354276645]
 stream = ExtResource("4_wgiq3")
