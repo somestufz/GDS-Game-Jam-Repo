@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c0dp7nsxo7cn6"]
 
 [ext_resource type="Script" uid="uid://cb5eggligcchk" path="res://scenes/UI/level_container.gd" id="1_087d6"]
+[ext_resource type="Texture2D" uid="uid://dvwmb32nxfnmw" path="res://assets/bin/ui/button_square_flat.png" id="2_du4vq"]
 
 [node name="LevelContainer" type="PanelContainer" unique_id=913483888]
 custom_minimum_size = Vector2(220, 220)
@@ -9,17 +10,14 @@ offset_bottom = 120.0
 mouse_default_cursor_shape = 2
 script = ExtResource("1_087d6")
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=908159550]
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=574513717]
 layout_mode = 2
-theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 10
-theme_override_constants/margin_right = 10
-theme_override_constants/margin_bottom = 10
+size_flags_horizontal = 4
+size_flags_vertical = 4
 
-[node name="ColorRect" type="ColorRect" parent="MarginContainer" unique_id=830362171]
-layout_mode = 2
-mouse_filter = 2
-color = Color(0.48028475, 0.7267993, 0.9669476, 1)
+[node name="Sprite2D" type="Sprite2D" parent="CenterContainer" unique_id=736330772]
+scale = Vector2(3.34375, 3.34375)
+texture = ExtResource("2_du4vq")
 
 [node name="Label" type="Label" parent="." unique_id=1166751813]
 layout_mode = 2

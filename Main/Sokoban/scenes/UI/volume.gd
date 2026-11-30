@@ -12,7 +12,10 @@ func _ready() -> void:
 	audio_stream_player.play()
 
 func _on_h_slider_value_changed(value: float) -> void:
-	AudioServer.set_bus_volume_linear(0, db_to_linear(value))
+	if value > -24:
+		AudioServer.set_bus_volume_linear(0, db_to_linear(value))
+	else:
+		AudioServer.set_bus_volume_linear(0, -10000000)
 	label.text = str(int(h_slider.ratio * 100)) + "%"
 
 func _on_h_slider_drag_started() -> void:
