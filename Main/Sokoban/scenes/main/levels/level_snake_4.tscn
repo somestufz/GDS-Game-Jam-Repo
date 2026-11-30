@@ -9,9 +9,16 @@
 [ext_resource type="PackedScene" uid="uid://cuw7sr0rubgm6" path="res://scenes/entity/locked_door.tscn" id="7_wvqd5"]
 [ext_resource type="PackedScene" uid="uid://dsjphmga78ryh" path="res://scenes/interactables/end_zone.tscn" id="8_ta77g"]
 [ext_resource type="Script" uid="uid://6uw8euyvey18" path="res://scenes/main/levels/temporary_tutorial.gd" id="9_j4wwd"]
+[ext_resource type="Texture2D" uid="uid://hhnqpuineomr" path="res://assets/bin/newUI/tutorialPanel.png" id="10_oo2pt"]
+[ext_resource type="Texture2D" uid="uid://dtlhv20dcugd" path="res://assets/bin/newUI/cancelTutorial.png" id="11_tdhon"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_oo2pt"]
 font_size = 24
+
+[sub_resource type="LabelSettings" id="LabelSettings_tdhon"]
+font_size = 28
+outline_size = 8
+outline_color = Color(0, 0, 0, 1)
 
 [node name="Level_snake_4" unique_id=1366407638 instance=ExtResource("1_c4s7s")]
 
@@ -65,6 +72,7 @@ transform = Transform2D(1, 0, 0, 1, 0, 250)
 script = ExtResource("9_j4wwd")
 
 [node name="BottomLeft" type="Control" parent="TemporaryTutorial" index="0" unique_id=363966762]
+visible = false
 layout_mode = 3
 anchors_preset = 4
 anchor_top = 0.5
@@ -87,5 +95,77 @@ They seem to open magical doors for the animal pals.
 Yep, definitely magical."
 label_settings = SubResource("LabelSettings_oo2pt")
 
+[node name="BottomCentre" type="Control" parent="TemporaryTutorial" index="1" unique_id=36268265]
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -40.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TemporaryTutorial/BottomCentre" index="0" unique_id=823366330]
+custom_minimum_size = Vector2(200, 0)
+custom_maximum_size = Vector2(1000, 250)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -500.0
+offset_top = -279.0
+offset_right = 500.0
+offset_bottom = -29.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="TextureRect" type="TextureRect" parent="TemporaryTutorial/BottomCentre/VBoxContainer" index="0" unique_id=285661389]
+layout_mode = 2
+texture = ExtResource("10_oo2pt")
+
+[node name="Label" type="Label" parent="TemporaryTutorial/BottomCentre/VBoxContainer/TextureRect" index="0" unique_id=1694456363]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -376.0
+offset_top = -89.0
+offset_right = 376.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 100
+text = "Pressure plates?
+They seem to open magical doors for the animal pals.
+Yep, definitely magical.
+"
+label_settings = SubResource("LabelSettings_tdhon")
+horizontal_alignment = 1
+
+[node name="TextureButton" type="TextureButton" parent="TemporaryTutorial/BottomCentre" index="1" unique_id=512060296]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 299.99997
+offset_top = -276.99997
+offset_right = 529.0
+offset_bottom = -42.99997
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.4, 0.4)
+texture_normal = ExtResource("11_tdhon")
+
 [node name="Camera2D" parent="." index="6" unique_id=1970743919]
 position = Vector2(1045, 595)
+
+[connection signal="pressed" from="TemporaryTutorial/BottomCentre/TextureButton" to="TemporaryTutorial" method="_hide_tutorial"]

@@ -8,9 +8,16 @@
 [ext_resource type="PackedScene" uid="uid://bbq0ei27skcst" path="res://scenes/entity/horse.tscn" id="6_ne4kq"]
 [ext_resource type="PackedScene" uid="uid://byhvj73qsecs3" path="res://scenes/entity/snake.tscn" id="7_wt410"]
 [ext_resource type="Script" uid="uid://6uw8euyvey18" path="res://scenes/main/levels/temporary_tutorial.gd" id="8_jxfvi"]
+[ext_resource type="Texture2D" uid="uid://hhnqpuineomr" path="res://assets/bin/newUI/tutorialPanel.png" id="9_ikvrc"]
+[ext_resource type="Texture2D" uid="uid://dtlhv20dcugd" path="res://assets/bin/newUI/cancelTutorial.png" id="10_iijmx"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_oo2pt"]
 font_size = 24
+
+[sub_resource type="LabelSettings" id="LabelSettings_iijmx"]
+font_size = 28
+outline_size = 8
+outline_color = Color(0, 0, 0, 1)
 
 [node name="Level_snake_6" unique_id=1366407638 instance=ExtResource("1_okicu")]
 
@@ -71,6 +78,7 @@ transform = Transform2D(1, 0, 0, 1, 0, 250)
 script = ExtResource("8_jxfvi")
 
 [node name="BottomLeft" type="Control" parent="TemporaryTutorial" index="0" unique_id=363966762]
+visible = false
 layout_mode = 3
 anchors_preset = 4
 anchor_top = 0.5
@@ -93,5 +101,77 @@ Why do animals need keys?
 I guess they could push it into the locked door?"
 label_settings = SubResource("LabelSettings_oo2pt")
 
+[node name="BottomCentre" type="Control" parent="TemporaryTutorial" index="1" unique_id=67429351]
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -40.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TemporaryTutorial/BottomCentre" index="0" unique_id=1248401814]
+custom_minimum_size = Vector2(200, 0)
+custom_maximum_size = Vector2(1000, 250)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -500.0
+offset_top = -199.0
+offset_right = 500.0
+offset_bottom = 51.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="TextureRect" type="TextureRect" parent="TemporaryTutorial/BottomCentre/VBoxContainer" index="0" unique_id=1951081725]
+layout_mode = 2
+texture = ExtResource("9_ikvrc")
+
+[node name="Label" type="Label" parent="TemporaryTutorial/BottomCentre/VBoxContainer/TextureRect" index="0" unique_id=1909303519]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -376.0
+offset_top = -72.0
+offset_right = 376.0
+offset_bottom = 117.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 100
+text = "What's this, a key?
+Why do animals need keys?
+I guess they could push it into the locked door?
+"
+label_settings = SubResource("LabelSettings_iijmx")
+horizontal_alignment = 1
+
+[node name="TextureButton" type="TextureButton" parent="TemporaryTutorial/BottomCentre" index="1" unique_id=537268577]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 298.99997
+offset_top = -198.99998
+offset_right = 528.0
+offset_bottom = 35.000015
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.4, 0.4)
+texture_normal = ExtResource("10_iijmx")
+
 [node name="Camera2D" parent="." index="6" unique_id=1970743919]
 position = Vector2(1045, 595)
+
+[connection signal="pressed" from="TemporaryTutorial/BottomCentre/TextureButton" to="TemporaryTutorial" method="_hide_tutorial"]

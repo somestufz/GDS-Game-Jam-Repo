@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://tai68c66gfal"]
 
 [ext_resource type="PackedScene" uid="uid://dyt4xo1kinyxp" path="res://scenes/interactables/interactables.tscn" id="1_vhpfh"]
-[ext_resource type="Texture2D" uid="uid://cfsovkrj48qwm" path="res://assets/bin/pressurePlatePixelText.png" id="2_ssuha"]
 [ext_resource type="Script" uid="uid://b0u1jls38r781" path="res://scenes/interactables/plate_door.gd" id="2_ufra8"]
+[ext_resource type="Texture2D" uid="uid://7ux7lhwnivtp" path="res://assets/bin/newMoji/pressurePlate.png" id="3_ufra8"]
 [ext_resource type="Texture2D" uid="uid://dsbviydc6xg8t" path="res://assets/bin/newMoji/door_for_p.png" id="4_ufra8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ow5a4"]
@@ -20,7 +20,8 @@ door_rotation = 0
 shape = SubResource("RectangleShape2D_ow5a4")
 
 [node name="Sprite2D" parent="SpriteHolder" parent_id_path=PackedInt32Array(366589474) index="0" unique_id=1448782445]
-texture = ExtResource("2_ssuha")
+scale = Vector2(0.13, 0.13)
+texture = ExtResource("3_ufra8")
 
 [node name="DoorJoint" type="Node2D" parent="." index="2" unique_id=902980476]
 

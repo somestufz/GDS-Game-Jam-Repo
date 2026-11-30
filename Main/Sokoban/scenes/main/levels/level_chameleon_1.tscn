@@ -3,11 +3,18 @@
 [ext_resource type="PackedScene" uid="uid://d1v55yw28f1n0" path="res://scenes/main/main.tscn" id="1_6wvt7"]
 [ext_resource type="PackedScene" uid="uid://dsjphmga78ryh" path="res://scenes/interactables/end_zone.tscn" id="2_fr14j"]
 [ext_resource type="PackedScene" uid="uid://btupd63vocvj8" path="res://scenes/entity/chamaeleon.tscn" id="3_2m7ds"]
+[ext_resource type="Texture2D" uid="uid://hhnqpuineomr" path="res://assets/bin/newUI/tutorialPanel.png" id="3_e8mli"]
+[ext_resource type="Texture2D" uid="uid://dtlhv20dcugd" path="res://assets/bin/newUI/cancelTutorial.png" id="4_0vw2l"]
 [ext_resource type="PackedScene" uid="uid://clpdks2dsn0h8" path="res://scenes/entity/box.tscn" id="4_e8mli"]
 [ext_resource type="Script" uid="uid://6uw8euyvey18" path="res://scenes/main/levels/temporary_tutorial.gd" id="5_fr14j"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_2m7ds"]
 font_size = 24
+
+[sub_resource type="LabelSettings" id="LabelSettings_vnrp4"]
+font_size = 28
+outline_size = 8
+outline_color = Color(0, 0, 0, 1)
 
 [node name="Level_chameleon_1" unique_id=1366407638 instance=ExtResource("1_6wvt7")]
 
@@ -26,6 +33,7 @@ transform = Transform2D(1, 0, 0, 1, 0, 250)
 script = ExtResource("5_fr14j")
 
 [node name="BottomLeft" type="Control" parent="TemporaryTutorial" index="0" unique_id=52062895]
+visible = false
 layout_mode = 3
 anchors_preset = 4
 anchor_top = 0.5
@@ -48,6 +56,78 @@ The chameleon can turn invisible to go through boxes, and even other animals!
 Press Space to activate the ability.
 "
 label_settings = SubResource("LabelSettings_2m7ds")
+
+[node name="BottomCentre" type="Control" parent="TemporaryTutorial" index="1" unique_id=602284808]
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -40.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TemporaryTutorial/BottomCentre" index="0" unique_id=1944995469]
+custom_minimum_size = Vector2(200, 0)
+custom_maximum_size = Vector2(1000, 250)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -500.0
+offset_top = -199.0
+offset_right = 500.0
+offset_bottom = 51.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="TextureRect" type="TextureRect" parent="TemporaryTutorial/BottomCentre/VBoxContainer" index="0" unique_id=1491475608]
+layout_mode = 2
+texture = ExtResource("3_e8mli")
+
+[node name="Label" type="Label" parent="TemporaryTutorial/BottomCentre/VBoxContainer/TextureRect" index="0" unique_id=1189681200]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -376.0
+offset_top = -94.0
+offset_right = 376.0
+offset_bottom = 155.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 100
+text = "You won't catch this guy at a party.
+The chameleon can turn invisible to go
+ through boxes, and even other animals!
+Press Space to activate the ability.
+
+"
+label_settings = SubResource("LabelSettings_vnrp4")
+horizontal_alignment = 1
+
+[node name="TextureButton" type="TextureButton" parent="TemporaryTutorial/BottomCentre" index="1" unique_id=1773500047]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 298.99997
+offset_top = -198.99998
+offset_right = 528.0
+offset_bottom = 35.000015
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.4, 0.4)
+texture_normal = ExtResource("4_0vw2l")
 
 [node name="EndZone" parent="Entities/Interactables" parent_id_path=PackedInt32Array(1227834798) index="0" unique_id=1655735542 instance=ExtResource("2_fr14j")]
 position = Vector2(1050, 350)

@@ -2,12 +2,19 @@
 
 [ext_resource type="PackedScene" uid="uid://d1v55yw28f1n0" path="res://scenes/main/main.tscn" id="1_e7422"]
 [ext_resource type="PackedScene" uid="uid://byhvj73qsecs3" path="res://scenes/entity/snake.tscn" id="2_e4nol"]
+[ext_resource type="Texture2D" uid="uid://hhnqpuineomr" path="res://assets/bin/newUI/tutorialPanel.png" id="3_647xj"]
 [ext_resource type="PackedScene" uid="uid://clpdks2dsn0h8" path="res://scenes/entity/box.tscn" id="3_sqpx0"]
 [ext_resource type="PackedScene" uid="uid://dsjphmga78ryh" path="res://scenes/interactables/end_zone.tscn" id="4_647xj"]
+[ext_resource type="Texture2D" uid="uid://dtlhv20dcugd" path="res://assets/bin/newUI/cancelTutorial.png" id="4_qdcpv"]
 [ext_resource type="Script" uid="uid://6uw8euyvey18" path="res://scenes/main/levels/temporary_tutorial.gd" id="5_e4nol"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_sqpx0"]
 font_size = 24
+
+[sub_resource type="LabelSettings" id="LabelSettings_qdcpv"]
+font_size = 28
+outline_size = 8
+outline_color = Color(0, 0, 0, 1)
 
 [node name="Level_snake_1" unique_id=1366407638 instance=ExtResource("1_e7422")]
 
@@ -26,6 +33,7 @@ transform = Transform2D(1, 0, 0, 1, 0, 250)
 script = ExtResource("5_e4nol")
 
 [node name="BottomLeft" type="Control" parent="TemporaryTutorial" index="0" unique_id=1274217463]
+visible = false
 layout_mode = 3
 anchors_preset = 4
 anchor_top = 0.5
@@ -48,6 +56,76 @@ give it a try!
 "
 label_settings = SubResource("LabelSettings_sqpx0")
 
+[node name="BottomCentre" type="Control" parent="TemporaryTutorial" index="1" unique_id=812861503]
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -40.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TemporaryTutorial/BottomCentre" index="0" unique_id=874343741]
+custom_minimum_size = Vector2(200, 0)
+custom_maximum_size = Vector2(1000, 250)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -500.0
+offset_top = -199.0
+offset_right = 500.0
+offset_bottom = 51.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="TextureRect" type="TextureRect" parent="TemporaryTutorial/BottomCentre/VBoxContainer" index="0" unique_id=1185106204]
+layout_mode = 2
+texture = ExtResource("3_647xj")
+
+[node name="Label" type="Label" parent="TemporaryTutorial/BottomCentre/VBoxContainer/TextureRect" index="0" unique_id=1688852399]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -376.0
+offset_top = -72.0
+offset_right = 376.0
+offset_bottom = 117.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 100
+text = "Quick tutorial :
+A snake has appeared!
+Snakes are great at pulling boxes, give it a try!
+"
+label_settings = SubResource("LabelSettings_qdcpv")
+horizontal_alignment = 1
+
+[node name="TextureButton" type="TextureButton" parent="TemporaryTutorial/BottomCentre" index="1" unique_id=5737078]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 298.99997
+offset_top = -198.99998
+offset_right = 528.0
+offset_bottom = 35.000015
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.4, 0.4)
+texture_normal = ExtResource("4_qdcpv")
+
 [node name="EndZone" parent="Entities/Interactables" parent_id_path=PackedInt32Array(1227834798) index="0" unique_id=1655735542 instance=ExtResource("4_647xj")]
 position = Vector2(1050, 350)
 
@@ -59,3 +137,5 @@ position = Vector2(950, 350)
 
 [node name="Snake" parent="Entities/Players" parent_id_path=PackedInt32Array(569333621) index="0" unique_id=540745152 instance=ExtResource("2_e4nol")]
 position = Vector2(550, 350)
+
+[connection signal="pressed" from="TemporaryTutorial/BottomCentre/TextureButton" to="TemporaryTutorial" method="_hide_tutorial"]

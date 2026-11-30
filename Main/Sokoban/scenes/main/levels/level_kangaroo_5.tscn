@@ -25,6 +25,9 @@ Hold on...
 Why do i sense more than one animal..?
 "
 
+[node name="BottomCentre" parent="TemporaryTutorial" index="1" unique_id=442751525]
+visible = false
+
 [node name="EndZone2" parent="Entities/Interactables" parent_id_path=PackedInt32Array(1227834798) index="1" unique_id=1655735542 instance=ExtResource("2_l1xn6")]
 position = Vector2(1650, 150)
 
