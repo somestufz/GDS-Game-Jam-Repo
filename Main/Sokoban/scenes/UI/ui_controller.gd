@@ -9,6 +9,9 @@ var current_menu := "MainMenu"
 @onready var swish_stream: AudioStreamPlayer2D = $SwishStream
 @export var audio_clips : Array[AudioStream]
 
+@onready var visuals: Node2D = $"../../Visuals"
+
+
 func _ready() -> void:
 	set_current_menu("MainMenu")
 
@@ -22,14 +25,19 @@ func set_current_menu(menu : String):
 			if child is Control:
 				child.hide()
 	
+	if menu in ["LevelSelect","Settings","MainMenu"]:
+		visuals.show()
 	
 
 func animate_to_menu(menu : String):
+	
 	transition.play("in")
 	play_audio(2)
 	#play_audio(0)
 	await transition.animation_finished
+	visuals.hide()
 	set_current_menu(menu)
+	
 	transition.play("out")
 	await transition.animation_finished
 	transition.play("RESET")
