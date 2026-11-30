@@ -3,11 +3,18 @@
 [ext_resource type="PackedScene" uid="uid://d1v55yw28f1n0" path="res://scenes/main/main.tscn" id="1_ycvm5"]
 [ext_resource type="PackedScene" uid="uid://bbq0ei27skcst" path="res://scenes/entity/horse.tscn" id="2_2pcnx"]
 [ext_resource type="PackedScene" uid="uid://clpdks2dsn0h8" path="res://scenes/entity/box.tscn" id="3_b07wc"]
+[ext_resource type="Texture2D" uid="uid://hhnqpuineomr" path="res://assets/bin/newUI/tutorialPanel.png" id="3_llcc8"]
+[ext_resource type="Texture2D" uid="uid://dtlhv20dcugd" path="res://assets/bin/newUI/cancelTutorial.png" id="4_h2mf7"]
 [ext_resource type="PackedScene" uid="uid://dsjphmga78ryh" path="res://scenes/interactables/end_zone.tscn" id="4_sdt4b"]
 [ext_resource type="Script" uid="uid://6uw8euyvey18" path="res://scenes/main/levels/temporary_tutorial.gd" id="5_7xh0j"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_llcc8"]
 font_size = 24
+
+[sub_resource type="LabelSettings" id="LabelSettings_t1xj7"]
+font_size = 28
+outline_size = 8
+outline_color = Color(0, 0, 0, 1)
 
 [node name="Level_horse_1" unique_id=1366407638 instance=ExtResource("1_ycvm5")]
 
@@ -24,6 +31,7 @@ tile_map_data = PackedByteArray("AAD4/wMAAQAAAAEAAAD4/wQAAQAAAAEAAAD4/wUAAQAAAAE
 script = ExtResource("5_7xh0j")
 
 [node name="BottomLeft" type="Control" parent="TemporaryTutorial" index="0" unique_id=2080381270]
+visible = false
 layout_mode = 3
 anchors_preset = 4
 anchor_top = 0.5
@@ -49,6 +57,76 @@ Try pushing some boxes with the horse!
 "
 label_settings = SubResource("LabelSettings_llcc8")
 
+[node name="BottomCentre" type="Control" parent="TemporaryTutorial" index="1" unique_id=1070615332]
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -40.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TemporaryTutorial/BottomCentre" index="0" unique_id=1106611056]
+custom_minimum_size = Vector2(200, 0)
+custom_maximum_size = Vector2(1000, 250)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -500.0
+offset_top = -199.0
+offset_right = 500.0
+offset_bottom = 51.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="TextureRect" type="TextureRect" parent="TemporaryTutorial/BottomCentre/VBoxContainer" index="0" unique_id=1773409737]
+layout_mode = 2
+texture = ExtResource("3_llcc8")
+
+[node name="Label" type="Label" parent="TemporaryTutorial/BottomCentre/VBoxContainer/TextureRect" index="0" unique_id=1367197537]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -376.0
+offset_top = -94.5
+offset_right = 376.0
+offset_bottom = 94.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 100
+text = "Quick tutorial :
+The goal is to get all the animals in the end zone.
+There's a horse who seems eager to get started.
+Try pushing some boxes with the horse!"
+label_settings = SubResource("LabelSettings_t1xj7")
+horizontal_alignment = 1
+
+[node name="TextureButton" type="TextureButton" parent="TemporaryTutorial/BottomCentre" index="1" unique_id=1294854368]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 298.99997
+offset_top = -198.99998
+offset_right = 528.0
+offset_bottom = 35.000015
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.4, 0.4)
+texture_normal = ExtResource("4_h2mf7")
+
 [node name="EndZone" parent="Entities/Interactables" parent_id_path=PackedInt32Array(1227834798) index="0" unique_id=1655735542 instance=ExtResource("4_sdt4b")]
 position = Vector2(1050, 350)
 
@@ -60,3 +138,5 @@ position = Vector2(850, 350)
 
 [node name="Horse" parent="Entities/Players" parent_id_path=PackedInt32Array(569333621) index="0" unique_id=540745152 instance=ExtResource("2_2pcnx")]
 position = Vector2(550, 350)
+
+[connection signal="pressed" from="TemporaryTutorial/BottomCentre/TextureButton" to="TemporaryTutorial" method="_hide_tutorial"]
