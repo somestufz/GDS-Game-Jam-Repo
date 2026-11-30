@@ -66,6 +66,8 @@ position = Vector2(750, 650)
 position = Vector2(750, 450)
 
 [node name="TemporaryTutorial" type="CanvasLayer" parent="." index="5" unique_id=1982259977]
+offset = Vector2(0, 250)
+transform = Transform2D(1, 0, 0, 1, 0, 250)
 script = ExtResource("8_jxfvi")
 
 [node name="BottomLeft" type="Control" parent="TemporaryTutorial" index="0" unique_id=363966762]

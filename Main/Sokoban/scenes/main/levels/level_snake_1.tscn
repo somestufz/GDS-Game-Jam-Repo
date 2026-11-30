@@ -21,6 +21,8 @@ tile_map_data = PackedByteArray("AAAAAAAAAQAAAAEAAAAAAAEAAQAAAAEAAAAAAAIAAQAAAAE
 tile_map_data = PackedByteArray("AAD4/wMAAQAAAAEAAAD4/wQAAQAAAAEAAAD4/wUAAQAAAAEAAAD5/wMAAQAAAAEAAAD5/wQAAQAAAAEAAAD5/wUAAQAAAAEAAAD4/wcAAQAAAAAAAAD4/wgAAQAAAAAAAAD5/wcAAQAAAAAAAAD5/wgAAQAAAAAAAAAFAAIAAQAAAAEAAAAFAAMAAQAAAAEAAAAFAAQAAQAAAAEAAAAGAAIAAQAAAAEAAAAGAAMAAQAAAAEAAAAGAAQAAQAAAAEAAAAHAAIAAQAAAAEAAAAHAAMAAQAAAAEAAAAHAAQAAQAAAAEAAAAIAAIAAQAAAAEAAAAIAAMAAQAAAAEAAAAIAAQAAQAAAAEAAAAJAAIAAQAAAAEAAAAJAAMAAQAAAAEAAAAJAAQAAQAAAAEAAAAKAAMAAQAAAAEAAAA=")
 
 [node name="TemporaryTutorial" type="CanvasLayer" parent="." index="4" unique_id=1860086854]
+offset = Vector2(0, 250)
+transform = Transform2D(1, 0, 0, 1, 0, 250)
 script = ExtResource("5_e4nol")
 
 [node name="BottomLeft" type="Control" parent="TemporaryTutorial" index="0" unique_id=1274217463]
@@ -39,9 +41,7 @@ offset_bottom = 286.0
 
 [node name="Label" type="Label" parent="TemporaryTutorial/BottomLeft/VBoxContainer" index="0" unique_id=1452728277]
 layout_mode = 2
-text = "Quick tutorial :
-
-A snake has appeared!
+text = "A snake has appeared!
 
 Snakes are great at pulling boxes,
 give it a try!

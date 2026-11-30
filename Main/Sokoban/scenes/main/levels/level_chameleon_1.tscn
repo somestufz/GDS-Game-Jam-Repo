@@ -21,6 +21,8 @@ tile_map_data = PackedByteArray("AAAAAAAAAQAAAAEAAAAAAAEAAQAAAAEAAAAAAAIAAQAAAAE
 tile_map_data = PackedByteArray("AAD4/wMAAQAAAAEAAAD4/wQAAQAAAAEAAAD4/wUAAQAAAAEAAAD5/wMAAQAAAAEAAAD5/wQAAQAAAAEAAAD5/wUAAQAAAAEAAAD4/wcAAQAAAAAAAAD4/wgAAQAAAAAAAAD5/wcAAQAAAAAAAAD5/wgAAQAAAAAAAAAFAAIAAQABAAEAAAAFAAMAAQABAAEAAAAFAAQAAQABAAEAAAAGAAIAAQABAAEAAAAGAAMAAQABAAEAAAAGAAQAAQABAAEAAAAHAAMAAQABAAEAAAAIAAMAAQABAAEAAAAJAAMAAQABAAEAAAAKAAMAAQABAAEAAAA=")
 
 [node name="TemporaryTutorial" type="CanvasLayer" parent="." index="4" unique_id=1265758900]
+offset = Vector2(0, 250)
+transform = Transform2D(1, 0, 0, 1, 0, 250)
 script = ExtResource("5_fr14j")
 
 [node name="BottomLeft" type="Control" parent="TemporaryTutorial" index="0" unique_id=52062895]
@@ -39,12 +41,9 @@ offset_bottom = 286.0
 
 [node name="Label" type="Label" parent="TemporaryTutorial/BottomLeft/VBoxContainer" index="0" unique_id=773044512]
 layout_mode = 2
-text = "Quick tutorial :
+text = "You won't catch this guy at a party.
 
-You won't catch this guy at a party.
-
-The chameleon can turn invisible to go
- through boxes, and even other animals!
+The chameleon can turn invisible to go through boxes, and even other animals!
 
 Press Space to activate the ability.
 "
