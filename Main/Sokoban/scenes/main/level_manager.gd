@@ -33,7 +33,10 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	#print(Globals.end_zone_count, "/", Globals.end_zone_total)
 	if Globals.end_zone_count == Globals.end_zone_total and ui.current_menu == "Game":
-		ui.set_current_menu("Win")
+		if current_level_id == level_names.size() - 1:
+			ui.set_current_menu("GameComplete")
+		else:
+			ui.set_current_menu("Win")
 	
 	if Input.is_action_just_pressed("restart") and ui.current_menu == "Game":
 		reload_level()
