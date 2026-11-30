@@ -19,7 +19,7 @@
 [ext_resource type="Script" uid="uid://bk56yovnatqx6" path="res://scenes/UI/win.gd" id="7_64obo"]
 [ext_resource type="PackedScene" uid="uid://ce14wjvt1yuld" path="res://scenes/UI/keybind.tscn" id="7_vb61p"]
 [ext_resource type="Script" uid="uid://bhd8ehibunljx" path="res://scenes/UI/volume.gd" id="9_c5elv"]
-[ext_resource type="AudioStream" uid="uid://boxmu88c4bge2" path="res://assets/audio/sfx/tone.wav" id="10_cketn"]
+[ext_resource type="Texture2D" uid="uid://5kd6njwa37et" path="res://assets/bin/ui/Switch Zoo Logo.png" id="14_umf6b"]
 [ext_resource type="Script" uid="uid://cwubmxhcuxl5i" path="res://scenes/UI/game_complete.gd" id="21_l8uv8"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_34m55"]
@@ -257,7 +257,6 @@ text = "Back
 "
 
 [node name="MainMenu" type="VBoxContainer" parent="." unique_id=706937317]
-visible = false
 custom_minimum_size = Vector2(1500, 1000)
 layout_mode = 1
 anchors_preset = 8
@@ -273,14 +272,16 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("5_c5elv")
 
-[node name="Label" type="Label" parent="MainMenu" unique_id=1165392208]
-custom_minimum_size = Vector2(1500, 100)
+[node name="Title Logo" type="CenterContainer" parent="MainMenu" unique_id=2054621894]
+custom_minimum_size = Vector2(650, 425)
 layout_mode = 2
-size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 94
-text = "Currently Unnamed Sokoban Game Where You Can Switch Characters"
-horizontal_alignment = 1
-autowrap_mode = 2
+
+[node name="Control" type="Control" parent="MainMenu/Title Logo" unique_id=1833457133]
+layout_mode = 2
+
+[node name="SwitchZooLogo" type="Sprite2D" parent="MainMenu/Title Logo/Control" unique_id=279918080]
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("14_umf6b")
 
 [node name="StartContainer" type="MarginContainer" parent="MainMenu" unique_id=1882826908]
 layout_mode = 2
@@ -392,10 +393,6 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "100%"
 vertical_alignment = 1
-
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Settings/Settings Margin/Settings/MarginContainer/VBoxContainer/Volume" unique_id=22466999]
-stream = ExtResource("10_cketn")
-autoplay = true
 
 [node name="MarginContainer" type="MarginContainer" parent="Settings" unique_id=2000453441]
 layout_mode = 2
@@ -549,6 +546,7 @@ theme_override_font_sizes/font_size = 93
 text = "Main Menu"
 
 [node name="GameComplete" type="VBoxContainer" parent="." unique_id=1418379114]
+visible = false
 custom_minimum_size = Vector2(1500, 1000)
 layout_mode = 1
 anchors_preset = 8
