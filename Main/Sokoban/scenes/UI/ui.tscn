@@ -20,6 +20,7 @@
 [ext_resource type="PackedScene" uid="uid://ce14wjvt1yuld" path="res://scenes/UI/keybind.tscn" id="7_vb61p"]
 [ext_resource type="Script" uid="uid://bhd8ehibunljx" path="res://scenes/UI/volume.gd" id="9_c5elv"]
 [ext_resource type="AudioStream" uid="uid://boxmu88c4bge2" path="res://assets/audio/sfx/tone.wav" id="10_cketn"]
+[ext_resource type="Script" uid="uid://cwubmxhcuxl5i" path="res://scenes/UI/game_complete.gd" id="21_l8uv8"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_34m55"]
 texture = ExtResource("1_34m55")
@@ -322,6 +323,7 @@ theme_override_font_sizes/font_size = 93
 text = "Settings"
 
 [node name="Settings" type="HBoxContainer" parent="." unique_id=1803215832]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -546,6 +548,59 @@ size_flags_vertical = 4
 theme_override_font_sizes/font_size = 93
 text = "Main Menu"
 
+[node name="GameComplete" type="VBoxContainer" parent="." unique_id=1418379114]
+custom_minimum_size = Vector2(1500, 1000)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -500.0
+offset_top = -500.0
+offset_right = 500.0
+offset_bottom = 500.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+script = ExtResource("21_l8uv8")
+
+[node name="Label" type="Label" parent="GameComplete" unique_id=2076416777]
+custom_minimum_size = Vector2(1500, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 172
+text = "Game Complete!"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="LevelSelectContainer" type="MarginContainer" parent="GameComplete" unique_id=10794747]
+layout_mode = 2
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_bottom = 25
+
+[node name="Restart" type="Button" parent="GameComplete/LevelSelectContainer" unique_id=1603092922]
+custom_minimum_size = Vector2(1000, 150)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 93
+text = "Restart
+"
+
+[node name="MenuContainer" type="MarginContainer" parent="GameComplete" unique_id=1133068529]
+layout_mode = 2
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_bottom = 25
+
+[node name="Main Menu" type="Button" parent="GameComplete/MenuContainer" unique_id=1399840349]
+custom_minimum_size = Vector2(1000, 150)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 93
+text = "Main Menu"
+
 [node name="Game" type="Control" parent="." unique_id=1861119261]
 anchors_preset = 0
 offset_right = 40.0
@@ -589,3 +644,5 @@ stream = ExtResource("4_d68qh")
 [connection signal="pressed" from="Win/NextContainer/Next" to="Win" method="_on_next_pressed"]
 [connection signal="pressed" from="Win/LevelSelectContainer/Restart" to="Win" method="_on_restart_pressed"]
 [connection signal="pressed" from="Win/MenuContainer/Main Menu" to="Win" method="_on_main_menu_pressed"]
+[connection signal="pressed" from="GameComplete/LevelSelectContainer/Restart" to="GameComplete" method="_on_restart_pressed"]
+[connection signal="pressed" from="GameComplete/MenuContainer/Main Menu" to="GameComplete" method="_on_main_menu_pressed"]
