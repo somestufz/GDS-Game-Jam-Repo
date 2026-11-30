@@ -12,6 +12,11 @@ var current_level_id : int = -1
 	"res://scenes/main/levels/level_horse_3.tscn"
 ]
 
+@export var camera_zooms : Array[Vector2]
+@export var camera_offsets : Array[Vector2]
+@onready var camera: Camera2D = $"../Camera2D"
+
+
 @export var musik : Array[AudioStream]
 @export var audio_clips : Array[AudioStream]
 
@@ -46,6 +51,9 @@ func load_to_level(id : int) -> void:
 	current_level = level_scene_instance
 	
 	play_audio(0)
+	
+	camera.offset = camera_offsets[id]
+	camera.zoom = camera_zooms[id]
 
 func load_next_level() -> void:
 	current_level_id += 1
