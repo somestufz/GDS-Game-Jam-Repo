@@ -18,3 +18,4 @@ stream = ExtResource("2_qjlfu")
 
 [node name="MusikStream" type="AudioStreamPlayer2D" parent="." unique_id=1869783520]
 volume_db = -4.0
+panning_strength = 0.0
