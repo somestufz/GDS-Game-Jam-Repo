@@ -23,6 +23,7 @@ var current_level_id : int = -1
 @onready var sfx_stream: AudioStreamPlayer2D = $SfxStream
 @onready var musik_stream: AudioStreamPlayer2D = $MusikStream
 
+var complete := 0.0
 
 func _ready() -> void:
 	current_level = $Level
@@ -30,9 +31,15 @@ func _ready() -> void:
 	play_music()
 	musik_stream.finished.connect(play_music)
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	#print(Globals.end_zone_count, "/", Globals.end_zone_total)
 	if Globals.end_zone_count == Globals.end_zone_total and ui.current_menu == "Game":
+		complete += delta
+		print(complete)
+	else:
+		complete = 0
+	
+	if complete > 0.1 and ui.current_menu == "Game":
 		if current_level_id == level_names.size() - 1:
 			ui.set_current_menu("GameComplete")
 		else:
