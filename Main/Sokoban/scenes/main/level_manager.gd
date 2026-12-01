@@ -14,7 +14,7 @@ var current_level_id : int = -1
 
 @export var camera_zooms : Array[Vector2]
 @export var camera_offsets : Array[Vector2]
-@onready var camera: Camera2D = $"../Camera2D"
+@onready var camera: Camera = $"../Camera2D"
 
 
 @export var musik : Array[AudioStream]
@@ -24,6 +24,8 @@ var current_level_id : int = -1
 @onready var musik_stream: AudioStreamPlayer2D = $MusikStream
 
 var complete := 0.0
+
+var win_shake := true
 
 func _ready() -> void:
 	current_level = $Level
@@ -35,6 +37,9 @@ func _process(delta: float) -> void:
 	#print(Globals.end_zone_count, "/", Globals.end_zone_total)
 	if Globals.end_zone_count == Globals.end_zone_total and ui.current_menu == "Game":
 		complete += delta
+		if win_shake:
+			camera_screen_shake(3.0,0.5)
+			win_shake = false
 		#print(complete)
 	else:
 		complete = 0
@@ -47,12 +52,14 @@ func _process(delta: float) -> void:
 	
 	if Input.is_action_just_pressed("restart") and ui.current_menu == "Game":
 		reload_level()
+		camera_screen_shake(3.0,0.4)
 
 func load_to_level(id : int) -> void:
 	print("loading to " + str(id))
 	current_level.queue_free()
 	Globals.end_zone_total = 0
 	Globals.current_level = id
+	win_shake = true
 	
 	current_level_id = id
 	
@@ -63,7 +70,7 @@ func load_to_level(id : int) -> void:
 	
 	play_audio(0)
 	
-	camera.offset = camera_offsets[id]
+	camera.level_offset = camera_offsets[id]
 	camera.zoom = camera_zooms[id]
 
 func load_next_level() -> void:
@@ -92,3 +99,6 @@ func play_audio(id : int) -> void:
 func play_music() -> void:
 	musik_stream.stream = musik[randi() % 2]
 	musik_stream.play()
+
+func camera_screen_shake(intensity : float, time : float) -> void:
+	camera.screen_shake(intensity, time)

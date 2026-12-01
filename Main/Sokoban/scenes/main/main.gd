@@ -11,6 +11,8 @@ var lol_array : Array[Dictionary]
 var turn_number := 0
 
 @export var audio_clips : Array[AudioStream]
+
+var level_manager
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	assign_player_ids()
@@ -18,14 +20,19 @@ func _ready() -> void:
 	assign_entity_references()
 	turn_number = 0
 	lol_array.push_back(update_location_dictionary())
+	
+	level_manager = get_parent()
+	print(level_manager)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	
 	if Input.is_action_just_pressed("shift"):
 		shift()
+		#camera_screen_shake(1.0,0.2)
 	
 	if Input.is_action_just_pressed("undo"):
+		camera_screen_shake(1.5,0.15)
 		turn_number -= 1
 		turn_number = max(0,turn_number)
 		play_audio(1)
@@ -90,3 +97,6 @@ func play_audio(id : int) -> void:
 	if len(audio_clips) > 0:
 		audio_stream.stream = audio_clips[id]
 		audio_stream.play()
+
+func camera_screen_shake(intensity : float, time : float) -> void:
+	level_manager.camera_screen_shake(intensity, time)

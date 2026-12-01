@@ -106,3 +106,6 @@ func indicator_process() -> void:
 		indicator_sprite.position.y = sin(Time.get_ticks_msec() / 400.0) * 2.0
 	if active:
 		sprite_2d.position.y = sin(Time.get_ticks_msec() / 400.0) * 1.0
+
+func camera_screen_shake(intensity : float, time : float) -> void:
+	main.camera_screen_shake(intensity, time)

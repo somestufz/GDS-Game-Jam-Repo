@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://cbbt2fxqvpp8c"]
 
 [ext_resource type="PackedScene" uid="uid://c2otnqpayam3t" path="res://scenes/main/level_manager.tscn" id="1_e64el"]
+[ext_resource type="Script" uid="uid://cbokjua8mrpyr" path="res://scenes/main/camera.gd" id="1_gf1f2"]
 [ext_resource type="PackedScene" uid="uid://b5m7y1o1clfwm" path="res://scenes/UI/ui.tscn" id="2_ma5rq"]
 [ext_resource type="Texture2D" uid="uid://do1l45yp327xf" path="res://assets/bin/tileSet2.png" id="3_gf1f2"]
 [ext_resource type="Shader" uid="uid://dxy816iiliwqc" path="res://scenes/main/tileMapWalls.gdshader" id="5_0rn35"]
@@ -74,6 +75,7 @@ shader_parameter/g_rot_max_speed = 1.0
 [node name="game" type="Node2D" unique_id=833251232]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=247875225]
+script = ExtResource("1_gf1f2")
 
 [node name="LevelManager" parent="." unique_id=294967547 instance=ExtResource("1_e64el")]
 position = Vector2(-960, -540)
