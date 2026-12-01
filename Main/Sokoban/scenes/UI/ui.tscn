@@ -22,6 +22,7 @@
 [ext_resource type="Texture2D" uid="uid://5kd6njwa37et" path="res://assets/bin/ui/Switch Zoo Logo.png" id="14_umf6b"]
 [ext_resource type="Texture2D" uid="uid://p0xi8eyivjl1" path="res://assets/bin/newUI/pause_panel_1.png" id="20_umf6b"]
 [ext_resource type="Script" uid="uid://cwubmxhcuxl5i" path="res://scenes/UI/game_complete.gd" id="21_l8uv8"]
+[ext_resource type="Texture2D" uid="uid://fmfmntkekhrn" path="res://assets/bin/newUI/pause_panel_2.png" id="22_4p8sv"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_34m55"]
 texture = ExtResource("1_34m55")
@@ -262,6 +263,7 @@ text = "Back
 "
 
 [node name="MainMenu" type="VBoxContainer" parent="." unique_id=706937317]
+visible = false
 custom_minimum_size = Vector2(1500, 1000)
 layout_mode = 1
 anchors_preset = 8
@@ -430,7 +432,12 @@ grow_vertical = 2
 alignment = 1
 script = ExtResource("6_cketn")
 
+[node name="Panel2" type="Sprite2D" parent="Pause" unique_id=624179072]
+position = Vector2(750, 524)
+texture = ExtResource("20_umf6b")
+
 [node name="Panel" type="TextureRect" parent="Pause" unique_id=381370821]
+visible = false
 layout_mode = 2
 texture = ExtResource("20_umf6b")
 expand_mode = 2
@@ -488,42 +495,55 @@ text = "Main Menu"
 
 [node name="Win" type="VBoxContainer" parent="." unique_id=392261918]
 visible = false
-custom_minimum_size = Vector2(1500, 1000)
+custom_minimum_size = Vector2(450, 800)
+custom_maximum_size = Vector2(450, -1)
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
+anchors_preset = 4
 anchor_top = 0.5
-anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -500.0
-offset_top = -500.0
-offset_right = 500.0
-offset_bottom = 500.0
-grow_horizontal = 2
+offset_left = -746.0
+offset_top = -542.0
+offset_right = -296.0
+offset_bottom = 558.0
 grow_vertical = 2
 alignment = 1
 script = ExtResource("7_64obo")
+
+[node name="Sprite2D" type="Sprite2D" parent="Win" unique_id=1287417928]
+position = Vector2(221, 539)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("22_4p8sv")
 
 [node name="Label" type="Label" parent="Win" unique_id=187797795]
 custom_minimum_size = Vector2(1500, 100)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 172
+theme_override_font_sizes/font_size = 70
 text = "Level Complete!"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Label2" type="Label" parent="Win" unique_id=1525191059]
+custom_minimum_size = Vector2(1500, 100)
+custom_maximum_size = Vector2(-1, 60)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 50
 horizontal_alignment = 1
 autowrap_mode = 2
 
 [node name="NextContainer" type="MarginContainer" parent="Win" unique_id=1676965151]
 layout_mode = 2
-theme_override_constants/margin_top = 25
+theme_override_constants/margin_top = 10
 theme_override_constants/margin_bottom = 25
 
 [node name="Next" type="Button" parent="Win/NextContainer" unique_id=890269315]
-custom_minimum_size = Vector2(1000, 150)
+custom_minimum_size = Vector2(500, 150)
+custom_maximum_size = Vector2(-1, 100)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme_override_font_sizes/font_size = 93
+theme_override_font_sizes/font_size = 60
 text = "Next Level
 
 "
@@ -534,11 +554,12 @@ theme_override_constants/margin_top = 25
 theme_override_constants/margin_bottom = 25
 
 [node name="Restart" type="Button" parent="Win/LevelSelectContainer" unique_id=90714590]
-custom_minimum_size = Vector2(1000, 150)
+custom_minimum_size = Vector2(500, 150)
+custom_maximum_size = Vector2(-1, 100)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme_override_font_sizes/font_size = 93
+theme_override_font_sizes/font_size = 60
 text = "Restart
 "
 
@@ -548,11 +569,12 @@ theme_override_constants/margin_top = 25
 theme_override_constants/margin_bottom = 25
 
 [node name="Main Menu" type="Button" parent="Win/MenuContainer" unique_id=166976313]
-custom_minimum_size = Vector2(1000, 150)
+custom_minimum_size = Vector2(500, 150)
+custom_maximum_size = Vector2(-1, 100)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme_override_font_sizes/font_size = 93
+theme_override_font_sizes/font_size = 60
 text = "Main Menu"
 
 [node name="GameComplete" type="VBoxContainer" parent="." unique_id=1418379114]
