@@ -22,7 +22,6 @@ func _physics_process(delta: float) -> void:
 	
 	
 	if active_shake_time > 0.0:
-		print("supposed to be shaking")
 		shake_time += delta * shake_time_speed
 		active_shake_time -= delta
 		
@@ -37,8 +36,7 @@ func _physics_process(delta: float) -> void:
 	
 	offset = new_offset + level_offset
 
-func screen_shake(intensity: int, time : float):
-	print("shake")
+func screen_shake(intensity: float, time : float):
 	noise.seed = randi()
 	noise.frequency = 2.0
 	
