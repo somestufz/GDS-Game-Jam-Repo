@@ -11,6 +11,7 @@ var current_menu := "MainMenu"
 
 @onready var visuals: Node2D = $"../../Visuals"
 
+var canClick := true
 
 func _ready() -> void:
 	set_current_menu("MainMenu")
@@ -32,6 +33,7 @@ func set_current_menu(menu : String):
 
 func animate_to_menu(menu : String):
 	
+	canClick = false
 	transition.play("in")
 	play_audio(2)
 	#play_audio(0)
@@ -43,6 +45,7 @@ func animate_to_menu(menu : String):
 	transition.play("out")
 	await transition.animation_finished
 	transition.play("RESET")
+	canClick = true
 
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("pause"):

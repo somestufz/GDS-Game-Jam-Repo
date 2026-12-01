@@ -5,8 +5,9 @@ extends VBoxContainer
 
 
 func _on_next_pressed() -> void:
-	level_manager.load_next_level()
-	ui.animate_to_menu("Game")
+	if ui.canClick:
+		level_manager.load_next_level()
+		ui.animate_to_menu("Game")
 
 func _on_restart_pressed() -> void:
 	level_manager.reload_level()

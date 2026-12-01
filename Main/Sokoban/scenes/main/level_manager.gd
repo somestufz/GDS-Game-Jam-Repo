@@ -35,7 +35,7 @@ func _process(delta: float) -> void:
 	#print(Globals.end_zone_count, "/", Globals.end_zone_total)
 	if Globals.end_zone_count == Globals.end_zone_total and ui.current_menu == "Game":
 		complete += delta
-		print(complete)
+		#print(complete)
 	else:
 		complete = 0
 	
