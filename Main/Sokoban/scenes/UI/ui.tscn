@@ -20,6 +20,7 @@
 [ext_resource type="PackedScene" uid="uid://ce14wjvt1yuld" path="res://scenes/UI/keybind.tscn" id="7_vb61p"]
 [ext_resource type="Script" uid="uid://bhd8ehibunljx" path="res://scenes/UI/volume.gd" id="9_c5elv"]
 [ext_resource type="Texture2D" uid="uid://5kd6njwa37et" path="res://assets/bin/ui/Switch Zoo Logo.png" id="14_umf6b"]
+[ext_resource type="Texture2D" uid="uid://p0xi8eyivjl1" path="res://assets/bin/newUI/pause_panel_1.png" id="20_umf6b"]
 [ext_resource type="Script" uid="uid://cwubmxhcuxl5i" path="res://scenes/UI/game_complete.gd" id="21_l8uv8"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_34m55"]
@@ -413,7 +414,6 @@ text = "Back
 "
 
 [node name="Pause" type="VBoxContainer" parent="." unique_id=404522495]
-visible = false
 custom_minimum_size = Vector2(1500, 1000)
 layout_mode = 1
 anchors_preset = 8
@@ -429,6 +429,12 @@ grow_horizontal = 2
 grow_vertical = 2
 alignment = 1
 script = ExtResource("6_cketn")
+
+[node name="Panel" type="TextureRect" parent="Pause" unique_id=381370821]
+layout_mode = 2
+texture = ExtResource("20_umf6b")
+expand_mode = 2
+stretch_mode = 2
 
 [node name="Label" type="Label" parent="Pause" unique_id=2010098178]
 custom_minimum_size = Vector2(1500, 100)
