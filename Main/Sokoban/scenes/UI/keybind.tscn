@@ -1,6 +1,17 @@
 [gd_scene format=3 uid="uid://ce14wjvt1yuld"]
 
 [ext_resource type="Script" uid="uid://c0d5px6gbxlo5" path="res://scenes/UI/keybind.gd" id="1_xvfpn"]
+[ext_resource type="Texture2D" uid="uid://bm0qpf4j1jcxm" path="res://assets/bin/ui/button_rectangle_border.png" id="2_iqbv6"]
+
+[sub_resource type="Theme" id="Theme_tg3de"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tg3de"]
+texture = ExtResource("2_iqbv6")
+texture_margin_left = 10.0
+texture_margin_top = 10.0
+texture_margin_right = 10.0
+texture_margin_bottom = 10.0
+modulate_color = Color(0.288518, 0.28851798, 0.28851798, 1)
 
 [node name="Keybind" type="MarginContainer" unique_id=825738221]
 offset_right = 40.0
@@ -11,16 +22,17 @@ theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 script = ExtResource("1_xvfpn")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1439878829]
+[node name="Background" type="PanelContainer" parent="." unique_id=323042230]
 layout_mode = 2
-color = Color(0.20152658, 0.20152658, 0.20152658, 1)
+theme = SubResource("Theme_tg3de")
+theme_override_styles/panel = SubResource("StyleBoxTexture_tg3de")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=2007071659]
 layout_mode = 2
 
 [node name="LabelContainer" type="MarginContainer" parent="HBoxContainer" unique_id=1670022407]
 layout_mode = 2
-theme_override_constants/margin_left = 10
+theme_override_constants/margin_left = 15
 theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
