@@ -5,10 +5,19 @@
 [ext_resource type="AudioStream" uid="uid://dxhw2bmk6aj3b" path="res://assets/audio/sfx/player1/move_1.mp3" id="3_poj5f"]
 [ext_resource type="AudioStream" uid="uid://daap8hstnuljp" path="res://assets/audio/sfx/player1/move_2.mp3" id="4_4y4uh"]
 [ext_resource type="AudioStream" uid="uid://c7x02od452w8s" path="res://assets/audio/sfx/items1/swish_1.mp3" id="5_4y4uh"]
+[ext_resource type="Texture2D" uid="uid://12tdgqr6mxd7" path="res://assets/bin/newMoji/indicator.png" id="5_t8xyy"]
 
 [node name="Player" unique_id=540745152 instance=ExtResource("1_1obkj")]
 script = ExtResource("2_gdab3")
 audio_clips = Array[AudioStream]([ExtResource("3_poj5f"), ExtResource("4_4y4uh")])
+
+[node name="IndicatorJoint" type="Node2D" parent="SpriteHolder" parent_id_path=PackedInt32Array(2057166936) index="1" unique_id=2048855845]
+position = Vector2(-4, -59)
+
+[node name="IndicatorSprite" type="Sprite2D" parent="SpriteHolder/IndicatorJoint" index="0" unique_id=374893406]
+z_index = 1
+scale = Vector2(0.06, 0.06)
+texture = ExtResource("5_t8xyy")
 
 [node name="AudioStreamPlayerSwish" type="AudioStreamPlayer2D" parent="." index="4" unique_id=47479548]
 stream = ExtResource("5_4y4uh")

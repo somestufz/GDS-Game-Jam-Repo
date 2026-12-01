@@ -8,8 +8,11 @@ func _process(delta: float) -> void:
 			main.player_move()
 			buffer_action = ""
 			play_audio()
+			twitch_anim_mini()
 	else:
 		buffer_action = ""
+	
+	indicator_process()
 
 func player_move_mult(dir): #changes to make the player move 2 tiles instead, ignoring walls
 	var vector_change = inputs[dir] * tile_size

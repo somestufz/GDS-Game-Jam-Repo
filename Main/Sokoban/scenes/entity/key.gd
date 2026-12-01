@@ -11,6 +11,10 @@ func push_extra_check(collider):
 		global_position = Vector2(10000,10000)
 		play_audio()
 
+func _process(delta: float) -> void:
+	super(delta)
+	audio_stream_key.global_position = Vector2.ZERO
+
 func play_audio_move() -> void:
 	audio_stream_player.play()
 

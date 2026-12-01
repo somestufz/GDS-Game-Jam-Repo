@@ -86,6 +86,7 @@ func push_extra_check(_collider):
 	return null
 
 func pull_direction(dir : Vector2) -> void:
+	twitch_anim()
 	move(dir)
 
 func move(dir):

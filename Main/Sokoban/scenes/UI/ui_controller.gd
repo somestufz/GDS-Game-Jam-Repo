@@ -22,6 +22,11 @@ func set_current_menu(menu : String):
 	for child in get_children():
 		if child.name == current_menu:
 			child.show()
+			
+			if current_menu == "Pause":
+				child.update_current_level()
+			if current_menu == "Win":
+				child.update_current_level()
 		else:
 			if child is Control:
 				child.hide()
@@ -29,6 +34,7 @@ func set_current_menu(menu : String):
 	if menu in ["LevelSelect","Settings","MainMenu"]:
 		visuals.show()
 		Globals.is_in_deep_ui = true
+	
 	
 
 func animate_to_menu(menu : String):

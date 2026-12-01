@@ -416,6 +416,7 @@ text = "Back
 "
 
 [node name="Pause" type="VBoxContainer" parent="." unique_id=404522495]
+visible = false
 custom_minimum_size = Vector2(1500, 1000)
 layout_mode = 1
 anchors_preset = 8
@@ -447,8 +448,17 @@ stretch_mode = 2
 custom_minimum_size = Vector2(1500, 100)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 231
+theme_override_font_sizes/font_size = 180
 text = "Paused"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Label2" type="Label" parent="Pause" unique_id=1687728276]
+custom_minimum_size = Vector2(1500, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 64
+text = "Current Level : "
 horizontal_alignment = 1
 autowrap_mode = 2
 
@@ -494,7 +504,6 @@ theme_override_font_sizes/font_size = 93
 text = "Main Menu"
 
 [node name="Win" type="VBoxContainer" parent="." unique_id=392261918]
-visible = false
 custom_minimum_size = Vector2(450, 800)
 custom_maximum_size = Vector2(450, -1)
 layout_mode = 1

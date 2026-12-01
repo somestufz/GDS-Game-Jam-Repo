@@ -60,6 +60,8 @@ func assign_entity_references() -> void:
 	
 	for item in items.get_children():
 		entity_references.append(item)
+	
+	Globals.multiple_animals = (players.get_child_count() > 1)
 
 func update_location_dictionary() -> Dictionary:
 	var location_dictionary : Dictionary

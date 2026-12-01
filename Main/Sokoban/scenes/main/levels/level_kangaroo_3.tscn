@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://dpisgawlv7lhh" path="res://scenes/entity/kangaroo.tscn" id="4_hrmar"]
 [ext_resource type="PackedScene" uid="uid://clpdks2dsn0h8" path="res://scenes/entity/box.tscn" id="5_etar1"]
 [ext_resource type="PackedScene" uid="uid://chkubp3wqn5um" path="res://scenes/entity/key.tscn" id="6_s2i22"]
+[ext_resource type="Texture2D" uid="uid://bdbh2tt0ia7to" path="res://assets/bin/newMoji/locked_door_full.png" id="7_hwxe6"]
 [ext_resource type="PackedScene" uid="uid://cuw7sr0rubgm6" path="res://scenes/entity/locked_door.tscn" id="7_qbydr"]
 [ext_resource type="PackedScene" uid="uid://dsjphmga78ryh" path="res://scenes/interactables/end_zone.tscn" id="8_rmoty"]
 
@@ -53,6 +54,9 @@ position = Vector2(1350, 550)
 [node name="LockedDoor" parent="Entities/Items" parent_id_path=PackedInt32Array(115791320) index="4" unique_id=433911848 instance=ExtResource("7_qbydr")]
 position = Vector2(1250, 650)
 
+[node name="Sprite2D" parent="Entities/Items/LockedDoor/SpriteHolder" parent_id_path=PackedInt32Array(433911848, 2057166936) index="0" unique_id=983468098]
+texture = ExtResource("7_hwxe6")
+
 [node name="Horse" parent="Entities/Players" parent_id_path=PackedInt32Array(569333621) index="0" unique_id=540745152 instance=ExtResource("3_jqo40")]
 position = Vector2(550, 650)
 
@@ -61,3 +65,5 @@ position = Vector2(550, 450)
 
 [node name="Camera2D" parent="." index="5" unique_id=1970743919]
 position = Vector2(1185, 412)
+
+[editable path="Entities/Items/LockedDoor"]

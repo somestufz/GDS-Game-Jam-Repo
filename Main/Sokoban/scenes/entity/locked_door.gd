@@ -9,6 +9,8 @@ func unlock() -> void:
 	position = Vector2(10000,10000)
 	print("unlock")
 
+
+
 func move_anim(vector_change):
 	pass
 

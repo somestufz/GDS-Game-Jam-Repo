@@ -10,6 +10,9 @@ extends Entity
 @export var audio_clips : Array[AudioStream]
 
 @onready var audio_stream_swish: AudioStreamPlayer2D = $AudioStreamPlayerSwish
+@onready var indicator_joint: Node2D = $SpriteHolder/IndicatorJoint
+@onready var indicator_sprite: Sprite2D = $SpriteHolder/IndicatorJoint/IndicatorSprite
+@onready var sprite_2d: Sprite2D = $SpriteHolder/Sprite2D
 
 
 var player_id := 0
@@ -43,8 +46,12 @@ func _process(delta: float) -> void:
 			player_move(buffer_action)
 			play_audio()
 			buffer_action = ""
+			twitch_anim_mini()
 	else:
 		buffer_action = ""
+		
+	
+	indicator_process()
 
 func player_move(dir):
 	var vector_change = inputs[dir] * tile_size
@@ -57,6 +64,7 @@ func player_move(dir):
 	player_action(collider, dir, vector_change)
 
 func player_action(collider, dir, vector_change) -> void:
+	
 	if collider != null:
 		if collider.is_in_group("Walls"):
 			pass
@@ -86,3 +94,15 @@ func play_audio() -> void:
 
 func play_swish_audio() -> void:
 	audio_stream_swish.play()
+
+func twitch_anim_mini():
+	var tween = get_tree().create_tween()
+	tween.tween_property(sprite_holder,"scale",Vector2(0.95,0.95),0.1)
+	tween.tween_property(sprite_holder,"scale",Vector2(1.0,1.0),0.1)
+
+func indicator_process() -> void:
+	indicator_joint.visible = (active and Globals.multiple_animals)
+	if(indicator_joint.visible):
+		indicator_sprite.position.y = sin(Time.get_ticks_msec() / 400.0) * 2.0
+	if active:
+		sprite_2d.position.y = sin(Time.get_ticks_msec() / 400.0) * 1.0
