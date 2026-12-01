@@ -27,6 +27,7 @@ func set_current_menu(menu : String):
 	
 	if menu in ["LevelSelect","Settings","MainMenu"]:
 		visuals.show()
+		Globals.is_in_deep_ui = true
 	
 
 func animate_to_menu(menu : String):
@@ -36,6 +37,7 @@ func animate_to_menu(menu : String):
 	#play_audio(0)
 	await transition.animation_finished
 	visuals.hide()
+	Globals.is_in_deep_ui = false
 	set_current_menu(menu)
 	
 	transition.play("out")

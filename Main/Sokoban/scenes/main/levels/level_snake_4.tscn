@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://dsjphmga78ryh" path="res://scenes/interactables/end_zone.tscn" id="8_ta77g"]
 [ext_resource type="Script" uid="uid://6uw8euyvey18" path="res://scenes/main/levels/temporary_tutorial.gd" id="9_j4wwd"]
 [ext_resource type="Texture2D" uid="uid://hhnqpuineomr" path="res://assets/bin/newUI/tutorialPanel.png" id="10_oo2pt"]
+[ext_resource type="Script" uid="uid://x47po3rqf7w4" path="res://scenes/main/levels/bottom_centre.gd" id="10_wvqd5"]
 [ext_resource type="Texture2D" uid="uid://dtlhv20dcugd" path="res://assets/bin/newUI/cancelTutorial.png" id="11_tdhon"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_oo2pt"]
@@ -107,6 +108,7 @@ offset_top = -40.0
 offset_right = 20.0
 grow_horizontal = 2
 grow_vertical = 0
+script = ExtResource("10_wvqd5")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="TemporaryTutorial/BottomCentre" index="0" unique_id=823366330]
 custom_minimum_size = Vector2(200, 0)

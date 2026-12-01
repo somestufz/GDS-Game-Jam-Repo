@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dsjphmga78ryh" path="res://scenes/interactables/end_zone.tscn" id="3_kpuqe"]
 [ext_resource type="PackedScene" uid="uid://clpdks2dsn0h8" path="res://scenes/entity/box.tscn" id="4_gcefl"]
 [ext_resource type="PackedScene" uid="uid://chkubp3wqn5um" path="res://scenes/entity/key.tscn" id="5_rc0ar"]
+[ext_resource type="Texture2D" uid="uid://bdbh2tt0ia7to" path="res://assets/bin/newMoji/locked_door_full.png" id="6_k3oes"]
 [ext_resource type="PackedScene" uid="uid://cuw7sr0rubgm6" path="res://scenes/entity/locked_door.tscn" id="6_mcklh"]
 [ext_resource type="PackedScene" uid="uid://bbq0ei27skcst" path="res://scenes/entity/horse.tscn" id="7_2qeby"]
 [ext_resource type="PackedScene" uid="uid://byhvj73qsecs3" path="res://scenes/entity/snake.tscn" id="8_yuwsd"]
@@ -46,6 +47,9 @@ position = Vector2(1250, 850)
 [node name="LockedDoor" parent="Entities/Items" parent_id_path=PackedInt32Array(115791320) index="6" unique_id=433911848 instance=ExtResource("6_mcklh")]
 position = Vector2(850, 550)
 
+[node name="Sprite2D" parent="Entities/Items/LockedDoor/SpriteHolder" parent_id_path=PackedInt32Array(433911848, 2057166936) index="0" unique_id=983468098]
+texture = ExtResource("6_k3oes")
+
 [node name="LockedDoor2" parent="Entities/Items" parent_id_path=PackedInt32Array(115791320) index="7" unique_id=1158945540 instance=ExtResource("6_mcklh")]
 position = Vector2(1550, 550)
 rotation = 1.5707964
@@ -58,3 +62,5 @@ position = Vector2(750, 250)
 
 [node name="Camera2D" parent="." index="5" unique_id=1970743919]
 position = Vector2(1045, 595)
+
+[editable path="Entities/Items/LockedDoor"]
